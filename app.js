@@ -42,6 +42,35 @@ document.addEventListener('DOMContentLoaded', () => {
   let isDragging = false;
   let animationId = null;
 
+  // Easing physics state
+  let currentX = 0.5;
+  let currentY = 0.5;
+  let targetX = 0.5;
+  let targetY = 0.5;
+
+  // Physics animation loop for smooth cursor movement
+  function updateCursorPhysics() {
+    requestAnimationFrame(updateCursorPhysics);
+    
+    const easing = 0.08; // Control acceleration / slide speed
+    const dx = targetX - currentX;
+    const dy = targetY - currentY;
+    
+    if (Math.abs(dx) > 0.0001 || Math.abs(dy) > 0.0001) {
+      currentX += dx * easing;
+      currentY += dy * easing;
+      
+      updateXYCursor(currentX, currentY);
+      
+      // Update audio parameters with smoothed values
+      const invertedY = 1.0 - currentY;
+      audioEngine.updateParameters(currentX, invertedY);
+    }
+  }
+
+  // Start physics loop immediately
+  updateCursorPhysics();
+
   // Resize canvas helper
   function resizeCanvas() {
     canvas.width = canvas.clientWidth * window.devicePixelRatio;
@@ -95,7 +124,11 @@ document.addEventListener('DOMContentLoaded', () => {
     theoryTitle.textContent = theoryInfo[mode].title;
     theoryText.textContent = theoryInfo[mode].text;
 
-    // Reset XY cursor to center
+    // Reset XY cursor and targets to center
+    targetX = 0.5;
+    targetY = 0.5;
+    currentX = 0.5;
+    currentY = 0.5;
     updateXYCursor(0.5, 0.5);
     audioEngine.updateParameters(0.5, 0.5);
   }
@@ -126,14 +159,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let y = (clientY - rect.top) / rect.height;
 
     // Clamp values
-    x = Math.max(0, Math.min(1, x));
-    y = Math.max(0, Math.min(1, y));
-
-    // Y invert: up is 1.0 (higher filter/modulation), down is 0.0
-    const invertedY = 1.0 - y;
-
-    updateXYCursor(x, y);
-    audioEngine.updateParameters(x, invertedY);
+    targetX = Math.max(0, Math.min(1, x));
+    targetY = Math.max(0, Math.min(1, y));
 
     // If crispy mode, trigger crunch crackle burst on move
     if (audioEngine.currentMode === 'crispy' && Math.random() < 0.2) {
