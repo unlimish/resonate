@@ -161,11 +161,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Clamp values
     targetX = Math.max(0, Math.min(1, x));
     targetY = Math.max(0, Math.min(1, y));
-
-    // If crispy mode, trigger crunch crackle burst on move
-    if (audioEngine.currentMode === 'crispy' && Math.random() < 0.2) {
-      audioEngine.triggerCrunchBurst();
-    }
   }
 
   function updateXYCursor(x, y) {
@@ -177,10 +172,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const startDrag = (e) => {
     isDragging = true;
     handlePadMove(e);
-    // Explicit trigger burst for crispy mode on tap
-    if (audioEngine.currentMode === 'crispy') {
-      audioEngine.triggerCrunchBurst();
-    }
   };
 
   const doDrag = (e) => {

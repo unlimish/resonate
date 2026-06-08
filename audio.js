@@ -170,10 +170,10 @@ class SonicSeasoningEngine {
     } 
     
     else if (this.currentMode === 'crispy') {
-      // X maps to High-pass filter cutoff (3000Hz to 9000Hz)
       const cutoff = 3000 + x * 6000;
-      // Y maps to envelope trigger rate/crackle frequency (speed of chewing texture)
-      // Parameter updated dynamically in playback loop
+      if (this.activeNodes.filters[0]) {
+        this.activeNodes.filters[0].frequency.exponentialRampToValueAtTime(cutoff, now + 0.1);
+      }
     }
   }
 
