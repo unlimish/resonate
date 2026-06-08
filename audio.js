@@ -63,7 +63,17 @@ class SonicSeasoningEngine {
     const fadeOutTime = 0.15;
     const now = this.ctx.currentTime;
     
-    this.activeNodes.gains.forEach(gainNode => {
+    // Copy references to local arrays for stopping asynchronously
+    const oscillatorsToStop = [...this.activeNodes.oscillators];
+    const gainsToStop = [...this.activeNodes.gains];
+    
+    // Clear tracking arrays immediately to prevent race conditions with setMode
+    this.activeNodes.oscillators = [];
+    this.activeNodes.filters = [];
+    this.activeNodes.modulators = [];
+    this.activeNodes.gains = [];
+
+    gainsToStop.forEach(gainNode => {
       try {
         gainNode.gain.cancelScheduledValues(now);
         gainNode.gain.setValueAtTime(gainNode.gain.value, now);
@@ -73,19 +83,11 @@ class SonicSeasoningEngine {
       }
     });
 
-    this.activeNodes.oscillators.forEach(osc => {
+    oscillatorsToStop.forEach(osc => {
       try {
         osc.stop(now + fadeOutTime + 0.05);
       } catch (e) {}
     });
-
-    // Schedule actual cleanup
-    setTimeout(() => {
-      this.activeNodes.oscillators = [];
-      this.activeNodes.filters = [];
-      this.activeNodes.modulators = [];
-      this.activeNodes.gains = [];
-    }, (fadeOutTime + 0.1) * 1000);
   }
 
   setMode(mode) {
