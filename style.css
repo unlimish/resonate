@@ -385,48 +385,13 @@ body::before {
 .volume-control {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-}
-
-.control-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  gap: 0.5rem;
 }
 
 .volume-control label {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-sub);
-}
-
-.stop-btn {
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.2);
-  color: #ef4444;
-  border-radius: 30px;
-  padding: 0.4rem 1rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  transition: all 0.2s ease;
-}
-
-.stop-btn:hover {
-  background: rgba(239, 68, 68, 0.2);
-  border-color: rgba(239, 68, 68, 0.4);
-  box-shadow: 0 0 10px rgba(239, 68, 68, 0.15);
-}
-
-.stop-btn:active {
-  transform: translateY(1px);
-}
-
-.stop-btn .material-icons {
-  font-size: 1rem;
 }
 
 .slider-wrapper {
