@@ -485,12 +485,7 @@ input[type="range"]::-webkit-slider-thumb {
   justify-content: center;
   margin-top: 1rem;
   padding: 0.5rem 0;
-  opacity: 0.12; /* Faintly */
-  transition: opacity 0.3s ease;
-}
-
-.brand-footer:hover {
-  opacity: 0.45; /* Slightly glow on hover */
+  opacity: 0.5; /* More visible, no hover glow */
 }
 
 .logo-footer-img {
