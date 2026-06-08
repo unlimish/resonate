@@ -203,27 +203,9 @@ body::before {
 }
 
 .logo {
-  display: flex;
-  align-items: center;
-}
-
-.logo-img-small {
-  height: 24px;
-  width: auto;
-  display: block;
-}
-
-.logo-onboarding {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 1.5rem;
-}
-
-.logo-img-large {
-  height: 52px;
-  width: auto;
-  display: block;
-  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.15));
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 0.2rem;
 }
 
 .status-indicator {
@@ -507,4 +489,26 @@ input[type="range"]::-webkit-slider-thumb {
   .xy-pad-container {
     aspect-ratio: 4/3;
   }
+}
+
+/* Faint Brand Footer (unlimi.sh Logo) */
+.brand-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+  padding: 0.5rem 0;
+  opacity: 0.12; /* Faintly */
+  transition: opacity 0.3s ease;
+}
+
+.brand-footer:hover {
+  opacity: 0.45; /* Slightly glow on hover */
+}
+
+.logo-footer-img {
+  height: 22px;
+  width: auto;
+  display: block;
+  /* Grayscale filter to force monochrome and preserve inner contrast shapes */
+  filter: grayscale(100%) brightness(1.5) contrast(1.1);
 }
