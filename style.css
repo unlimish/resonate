@@ -208,30 +208,7 @@ body::before {
   letter-spacing: 0.2rem;
 }
 
-.status-indicator {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.05);
-  padding: 0.5rem 1rem;
-  border-radius: 30px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.05rem;
-  border: 1px solid var(--border-color);
-}
 
-.status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--accent-color);
-  transition: background-color var(--transition-speed) ease;
-}
-
-.animate-pulse {
-  animation: pulse 1.5s infinite;
-}
 
 /* Taste Selector Grid */
 .taste-selector {

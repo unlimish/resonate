@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const onboarding = document.getElementById('onboarding');
   const startBtn = document.getElementById('start-btn');
   const appContainer = document.querySelector('.app-container');
-  const activeModeLabel = document.getElementById('active-mode-label');
+
   const tasteButtons = document.querySelectorAll('.taste-btn');
   
   const xyPad = document.getElementById('xy-pad');
@@ -21,19 +21,19 @@ document.addEventListener('DOMContentLoaded', () => {
   // Theory mapping by mode
   const theoryInfo = {
     sweet: {
-      title: "🍬 高音域の甘味強調効果 (Sweetness-enhancement)",
+      title: "高音域の甘味強調効果 (Sweetness-enhancement)",
       text: "高ピッチ（1000Hz以上）で澄んだ丸みのある音色（サイン波やオルゴール風の響き）は、脳の多感覚処理によって『甘味』の知覚を最大10〜15%向上させます。ダークチョコレートの苦味を抑え、甘くソフトに感じさせる効果があります。（参考文献: Crisinel & Spence, 2012）"
     },
     bitter: {
-      title: "☕ 低周波の苦味・コク強調効果 (Bitterness-enhancement)",
+      title: "低周波の苦味・コク強調効果 (Bitterness-enhancement)",
       text: "低音域（80〜120Hz）のノコギリ波や歪んだ重い音色は、脳に『苦味』『深み』『コク』を強く連想させます。ブラックコーヒーやカカオ分の高いチョコレートに合わせると、味わいが一段と深く、重厚になります。（参考文献: Spence et al., 2015）"
     },
     sour: {
-      title: "🍋 高周波・不協和音の酸味刺激 (Sourness-enhancement)",
+      title: "高周波・不協和音の酸味刺激 (Sourness-enhancement)",
       text: "高いピッチで、かつ小刻みで不協和音的なピッチ変調（ビブラート）や金属的なトーンは、酸味の強さと鋭さを引き立てます。レモンや梅干し、サワーグミの果汁感をよりシャープに感じさせます。（参考文献: Bronner et al., 2012）"
     },
     crispy: {
-      title: "🧇 食感・クリスピー感の錯覚 (Auditory Crispness)",
+      title: "食感・クリスピー感の錯覚 (Auditory Crispness)",
       text: "5000Hz以上のハイパス処理されたホワイトノイズや不規則なクリック音は、食べ物を噛む咀嚼音とクロスモーダルに調和し、食材がより『新鮮でサクサクしている』という質感の評価を劇的に向上させます。（参考文献: Zampini & Spence, 2004）"
     }
   };
@@ -111,8 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Update label
-    activeModeLabel.textContent = `${mode.toUpperCase()} ACTIVE`;
+
     
     // Update theme accents (CSS variable)
     const color = getComputedStyle(document.documentElement).getPropertyValue(`--${mode}-color`);
@@ -143,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Update UI state
         btn.classList.remove('active');
-        activeModeLabel.textContent = 'SELECT A TASTE';
+
         
         // Reset color accents
         document.documentElement.style.setProperty('--accent-color', 'var(--text-sub)');
