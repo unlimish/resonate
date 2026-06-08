@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resonate — Sonic Seasoning & Taste Alteration</title>
+  <meta name="description" content="音と味覚の相互作用（クロスモーダル知覚）をWeb Audio APIによるリアルタイム音響合成で体験するWebアプリ。甘み・苦み・酸味・食感の知覚を変化させます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Onboarding Experience screen -->
+  <div id="onboarding" class="overlay">
+    <div class="glass-card onboarding-card">
+      <h1 class="glow-text">RESONATE</h1>
+      <p class="subtitle">Sonic Seasoning (音響調味料) エクスペリエンス</p>
+      
+      <div class="prep-section">
+        <h3>体験のための準備</h3>
+        <ul>
+          <li>🎧 <strong>イヤホンまたはヘッドホン</strong> を装着してください（必須）。</li>
+          <li>🍫 <strong>ターゲット食材</strong> を手元に用意してください。
+            <div class="recommendations">
+              <span>・ダークチョコレート (甘み/苦み)</span>
+              <span>・ブラックコーヒー (苦み/甘み)</span>
+              <span>・レモンや酸味のあるグミ (酸味)</span>
+              <span>・ポテトチップスやビスケット (クリスピー感)</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <button id="start-btn" class="action-btn">
+        <span class="btn-text">体験を開始する</span>
+        <span class="btn-glow"></span>
+      </button>
+
+      <p class="footnote">※ブラウザの音声再生制限を解除するためにクリックが必要です。</p>
+    </div>
+  </div>
+
+  <!-- Main app container -->
+  <main class="app-container hidden">
+    <header class="app-header">
+      <div class="logo">RESONATE</div>
+      <div class="status-indicator">
+        <span class="status-dot animate-pulse"></span>
+        <span id="active-mode-label">SELECT A TASTE</span>
+      </div>
+    </header>
+
+    <!-- Visualizer Canvas behind everything -->
+    <div class="visualizer-container">
+      <canvas id="visualizer"></canvas>
+    </div>
+
+    <!-- Flavor selector grid -->
+    <section class="taste-selector">
+      <button class="taste-btn" data-mode="sweet">
+        <span class="btn-icon">🍬</span>
+        <span class="btn-label">SWEET</span>
+        <span class="btn-desc">甘味を増幅</span>
+      </button>
+      <button class="taste-btn" data-mode="bitter">
+        <span class="btn-icon">☕</span>
+        <span class="btn-label">BITTER</span>
+        <span class="btn-desc">苦味を引き出す</span>
+      </button>
+      <button class="taste-btn" data-mode="sour">
+        <span class="btn-icon">🍋</span>
+        <span class="btn-label">SOUR</span>
+        <span class="btn-desc">酸味をシャープに</span>
+      </button>
+      <button class="taste-btn" data-mode="crispy">
+        <span class="btn-icon">🧇</span>
+        <span class="btn-label">CRISPY</span>
+        <span class="btn-desc">食感をクリスピーに</span>
+      </button>
+    </section>
+
+    <!-- Interactive Pad & Adjustments -->
+    <section class="control-panel glass-card">
+      <div class="pad-header">
+        <h3>感覚チューニング</h3>
+        <p>パッド上をドラッグして、音響特性（ピッチとフィルター）を調整します</p>
+      </div>
+
+      <div class="xy-pad-container">
+        <div id="xy-pad" class="xy-pad">
+          <div id="xy-cursor" class="xy-cursor"></div>
+          <div class="pad-axis pad-axis-x">周波数 (Frequency)</div>
+          <div class="pad-axis pad-axis-y">変調 / フィルター (Modulation)</div>
+        </div>
+      </div>
+
+      <!-- Volume control -->
+      <div class="volume-control">
+        <label for="volume-slider">音量 (Volume)</label>
+        <div class="slider-wrapper">
+          <span>🔈</span>
+          <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5">
+          <span>🔊</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Theoretical background / Tips -->
+    <footer class="theory-card glass-card">
+      <div id="theory-title" class="theory-title">💡 音響調味料（Sonic Seasoning）とは？</div>
+      <p id="theory-text" class="theory-text">
+        特定の音の周波数や音色が、舌の味覚受容体や脳のマルチセンサリー（多感覚）情報処理に影響を与え、同じ食べ物でも甘味や苦味の強さを変化させることがオックスフォード大学などの研究で実証されています。
+      </p>
+    </footer>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
