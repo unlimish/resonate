@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const xyPad = document.getElementById('xy-pad');
   const xyCursor = document.getElementById('xy-cursor');
   const volumeSlider = document.getElementById('volume-slider');
+  const stopAudioBtn = document.getElementById('stop-audio-btn');
   
   const theoryTitle = document.getElementById('theory-title');
   const theoryText = document.getElementById('theory-text');
@@ -194,6 +195,20 @@ document.addEventListener('DOMContentLoaded', () => {
   // Volume slider event
   volumeSlider.addEventListener('input', (e) => {
     audioEngine.setVolume(parseFloat(e.target.value));
+  });
+
+  // Stop Audio Button Action
+  stopAudioBtn.addEventListener('click', () => {
+    audioEngine.stopAllNodes();
+    audioEngine.currentMode = null;
+    
+    // Clear active classes in UI
+    tasteButtons.forEach(btn => btn.classList.remove('active'));
+    activeModeLabel.textContent = 'SELECT A TASTE';
+    
+    // Reset accent color to neutral/default dark glow
+    document.documentElement.style.setProperty('--accent-color', 'var(--text-sub)');
+    document.documentElement.style.setProperty('--accent-glow', 'rgba(255, 255, 255, 0.02)');
   });
 
   // Audio Visualizer Renderer
